@@ -1,12 +1,32 @@
-import React from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 const PaymentPage = () => {
   const location = useLocation();
   console.log(location?.state);
+  const [bookingDetail, setBookingDetail] = useState({});
 
   const flightData = location?.state?.flightData;
   const rate = location?.state?.rate;
   const passengerDetails = location?.state?.passengerDetails;
+  const bookingId = location?.state?.bookingId;
+
+  const fetchBookingDetail = async () => {
+    try {
+      const response = await axios.get(
+        `http://localhost:8080/bookings/get-booking/${bookingId}`,
+        { withCredentials: true },
+      );
+      console.log(response.data);
+      setBookingDetail(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchBookingDetail();
+  }, []);
 
   return (
     <div className="min-vh-100 bg-body-tertiary">
@@ -187,25 +207,47 @@ const PaymentPage = () => {
                 <h5 className="fw-bold mb-4">Booking information</h5>
 
                 <div className="row g-4">
-                  <div className="col-6">
+                  <div className="col-4">
                     <div className="text-body-secondary small">Booking ID</div>
-                    <div className="fw-bold mt-1">#203</div>
+                    <div className="fw-bold mt-1">
+                      # {bookingDetail?.bookingId}
+                    </div>
                   </div>
 
-                  <div className="col-6">
+                  <div className="col-4">
                     <div className="text-body-secondary small">
                       Booking status
                     </div>
                     <span className="badge bg-warning-subtle text-warning mt-1">
-                      Payment Pending
+                      {bookingDetail?.bookingStatus}
                     </span>
                   </div>
 
-                  <div className="col-12">
+                  <div className="col-4">
+                    <div className="text-body-secondary small">
+                      Payment status
+                    </div>
+                    <span className="badge bg-warning-subtle text-warning mt-1">
+                      {bookingDetail?.paymentStatus}
+                    </span>
+                  </div>
+
+                  <div className="col-6">
                     <div className="text-body-secondary small">
                       Contact email
                     </div>
-                    <div className="fw-semibold mt-1">johndoe@gmail.com</div>
+                    <div className="fw-semibold mt-1">
+                      {bookingDetail?.email}
+                    </div>
+                  </div>
+
+                  <div className="col-6">
+                    <div className="text-body-secondary small">
+                      Phone number
+                    </div>
+                    <div className="fw-semibold mt-1">
+                      {bookingDetail?.phoneNumber}
+                    </div>
                   </div>
                 </div>
               </div>
