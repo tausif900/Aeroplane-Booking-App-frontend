@@ -1,7 +1,8 @@
 import React from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 const BookingReview = () => {
+  const navigate = useNavigate();
   const { bookingId } = useParams();
   console.log(bookingId);
 
@@ -379,6 +380,17 @@ const BookingReview = () => {
                 <button
                   type="button"
                   className="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3"
+                  onClick={() => {
+                    navigate("/payment", {
+                      state: {
+                        bookingId,
+                        flightData,
+                        passengerDetails,
+                        contactDetails,
+                        rate,
+                      },
+                    });
+                  }}
                 >
                   Continue to Payment <span className="ms-2">→</span>
                 </button>

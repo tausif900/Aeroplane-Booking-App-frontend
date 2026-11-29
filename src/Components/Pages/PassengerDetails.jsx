@@ -134,7 +134,7 @@ const PassengerDetails = () => {
           flightData,
           contactDetails,
           passengerDetails,
-          rate
+          rate,
         },
       });
     } catch (err) {
