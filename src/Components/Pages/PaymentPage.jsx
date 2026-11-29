@@ -1,6 +1,13 @@
 import React from "react";
-
+import { useLocation } from "react-router-dom";
 const PaymentPage = () => {
+  const location = useLocation();
+  console.log(location?.state);
+
+  const flightData = location?.state?.flightData;
+  const rate = location?.state?.rate;
+  const passengerDetails = location?.state?.passengerDetails;
+
   return (
     <div className="min-vh-100 bg-body-tertiary">
       {/* Navbar */}
@@ -55,12 +62,34 @@ const PaymentPage = () => {
                 <div className="row align-items-center">
                   <div className="col-5">
                     <div className="text-body-secondary small">FROM</div>
-                    <h2 className="fw-bold mb-0">BOM</h2>
-                    <div className="fw-semibold">Mumbai</div>
-                    <div className="text-body-secondary small mt-2">
-                      15 Nov 2026
+                    <h2 className="fw-bold mb-0">
+                      {" "}
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.origin
+                          ?.iata_city_code
+                      }
+                    </h2>
+                    <div className="fw-semibold">
+                      {" "}
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.origin
+                          ?.city_name
+                      }
                     </div>
-                    <h5 className="fw-bold mt-1">10:50 AM</h5>
+                    <div className="text-body-secondary small mt-2">
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.departing_at.split(
+                          "T",
+                        )[0]
+                      }
+                    </div>
+                    <h5 className="fw-bold mt-1">
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.departing_at.split(
+                          "T",
+                        )[1]
+                      }
+                    </h5>
                   </div>
 
                   <div className="col-2 text-center">
@@ -70,17 +99,46 @@ const PaymentPage = () => {
                       <span className="text-primary mx-1 fs-5">✈</span>
                       <div className="border-top flex-grow-1"></div>
                     </div>
-                    <small className="text-success fw-semibold">Direct</small>
+                    <small className="text-success fw-semibold">
+                      {" "}
+                      {flightData?.slices?.[0]?.segments?.[0]?.stops.length ===
+                      0
+                        ? "Non-Stop"
+                        : "Via"}
+                    </small>
                   </div>
 
                   <div className="col-5 text-end">
                     <div className="text-body-secondary small">TO</div>
-                    <h2 className="fw-bold mb-0">DXB</h2>
-                    <div className="fw-semibold">Dubai</div>
-                    <div className="text-body-secondary small mt-2">
-                      15 Nov 2026
+                    <h2 className="fw-bold mb-0">
+                      {" "}
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.destination
+                          ?.iata_city_code
+                      }
+                    </h2>
+                    <div className="fw-semibold">
+                      {" "}
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.destination
+                          ?.city_name
+                      }
                     </div>
-                    <h5 className="fw-bold mt-1">12:29 PM</h5>
+                    <div className="text-body-secondary small mt-2">
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.arriving_at.split(
+                          "T",
+                        )[0]
+                      }
+                    </div>
+                    <h5 className="fw-bold mt-1">
+                      {" "}
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.arriving_at.split(
+                          "T",
+                        )[1]
+                      }
+                    </h5>
                   </div>
                 </div>
 
@@ -89,17 +147,31 @@ const PaymentPage = () => {
                 <div className="row g-3">
                   <div className="col-6 md:col-4">
                     <div className="text-body-secondary small">Passengers</div>
-                    <div className="fw-semibold mt-1">2 Adults</div>
+                    <div className="fw-semibold mt-1">
+                      {passengerDetails.length} Adults
+                    </div>
                   </div>
 
                   <div className="col-6 md:col-4">
                     <div className="text-body-secondary small">Cabin class</div>
-                    <div className="fw-semibold mt-1">Economy</div>
+                    <div className="fw-semibold mt-1">
+                      {" "}
+                      {
+                        flightData?.slices?.[0]?.segments?.[0]?.passengers?.[0]
+                          ?.cabin_class_marketing_name
+                      }
+                    </div>
                   </div>
 
                   <div className="col-6 md:col-4">
                     <div className="text-body-secondary small">Flight type</div>
-                    <div className="fw-semibold mt-1">International</div>
+                    <div className="fw-semibold mt-1">
+                      {" "}
+                      {flightData?.slices?.[0]?.origin?.iata_country_code !==
+                      flightData?.slices?.[0]?.destination?.iata_country_code
+                        ? "International"
+                        : "Domestic"}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -193,24 +265,21 @@ const PaymentPage = () => {
 
                 <div className="d-flex justify-content-between mb-3">
                   <span className="text-body-secondary">Base fare</span>
-                  <span className="fw-semibold">₹25,000</span>
+                  <span className="fw-semibold">₹ {rate?.baseAmount}</span>
                 </div>
 
                 <div className="d-flex justify-content-between mb-3">
                   <span className="text-body-secondary">Taxes & fees</span>
-                  <span className="fw-semibold">₹5,000</span>
-                </div>
-
-                <div className="d-flex justify-content-between mb-3">
-                  <span className="text-body-secondary">Convenience fee</span>
-                  <span className="fw-semibold text-success">Included</span>
+                  <span className="fw-semibold">₹ {rate?.taxAmount}</span>
                 </div>
 
                 <hr className="my-4" />
 
                 <div className="d-flex justify-content-between align-items-center">
                   <span className="fw-bold">Total payable</span>
-                  <h3 className="fw-bold text-primary mb-0">₹30,000</h3>
+                  <h3 className="fw-bold text-primary mb-0">
+                    ₹ {rate?.totalAmount}
+                  </h3>
                 </div>
 
                 <div className="text-body-secondary small mt-2">
@@ -232,7 +301,7 @@ const PaymentPage = () => {
                   type="button"
                   className="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3 mt-4"
                 >
-                  Pay ₹30,000
+                  Pay ₹ {Math.ceil(rate?.totalAmount)}
                   <span className="ms-2">→</span>
                 </button>
 
