@@ -346,12 +346,16 @@ const BookingReview = () => {
 
                 <div className="d-flex justify-content-between mb-2">
                   <span className="text-body-secondary">Base fare</span>
-                  <span className="fw-semibold">₹{rate?.baseAmount}</span>
+                  <span className="fw-semibold">
+                    ₹{Math.ceil(rate?.baseAmount)}
+                  </span>
                 </div>
 
                 <div className="d-flex justify-content-between mb-2">
                   <span className="text-body-secondary">Taxes &amp; fees</span>
-                  <span className="fw-semibold">₹{rate?.taxAmount}</span>
+                  <span className="fw-semibold">
+                    ₹{Math.ceil(rate?.taxAmount)}
+                  </span>
                 </div>
 
                 <hr className="my-3" />
@@ -359,7 +363,7 @@ const BookingReview = () => {
                 <div className="d-flex justify-content-between align-items-center mb-1">
                   <span className="fw-bold">Total amount</span>
                   <span className="text-primary fw-bold fs-3">
-                    ₹{rate?.totalAmount}
+                    ₹{Math.ceil(rate?.totalAmount)}
                   </span>
                 </div>
 

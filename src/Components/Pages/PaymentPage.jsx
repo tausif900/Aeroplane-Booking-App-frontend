@@ -307,12 +307,16 @@ const PaymentPage = () => {
 
                 <div className="d-flex justify-content-between mb-3">
                   <span className="text-body-secondary">Base fare</span>
-                  <span className="fw-semibold">₹ {rate?.baseAmount}</span>
+                  <span className="fw-semibold">
+                    ₹ {Math.ceil(rate?.baseAmount)}
+                  </span>
                 </div>
 
                 <div className="d-flex justify-content-between mb-3">
                   <span className="text-body-secondary">Taxes & fees</span>
-                  <span className="fw-semibold">₹ {rate?.taxAmount}</span>
+                  <span className="fw-semibold">
+                    ₹ {Math.ceil(rate?.taxAmount)}
+                  </span>
                 </div>
 
                 <hr className="my-4" />
@@ -320,7 +324,7 @@ const PaymentPage = () => {
                 <div className="d-flex justify-content-between align-items-center">
                   <span className="fw-bold">Total payable</span>
                   <h3 className="fw-bold text-primary mb-0">
-                    ₹ {rate?.totalAmount}
+                    ₹ {Math.ceil(rate?.totalAmount)}
                   </h3>
                 </div>
 
