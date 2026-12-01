@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { toast } from "react-toastify";
 const PaymentPage = () => {
   const location = useLocation();
   console.log(location?.state);
@@ -21,6 +22,42 @@ const PaymentPage = () => {
       setBookingDetail(response.data);
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  const createOrder = async () => {
+    try {
+      const response = await axios.post(
+        `http://localhost:8080/payment/create-order/${bookingId}`,
+        {},
+        { withCredentials: true },
+      );
+      console.log(response.data);
+
+      const orderData = response.data;
+
+      const options = {
+        key: orderData.razorpayKeyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "SKYWAY",
+        description: "Flight Booking Payment",
+        order_id: orderData.razorpayOrderId,
+
+        handler: function (paymentResponse) {
+          console.log("Payment Response:", paymentResponse);
+        },
+
+        theme: {
+          color: "#2563eb",
+        },
+      };
+
+      const razorpay = new window.Razorpay(options);
+      razorpay.open();
+    } catch (error) {
+      console.log(error);
+      toast.error("Something went wrong");
     }
   };
 
@@ -346,6 +383,9 @@ const PaymentPage = () => {
                 <button
                   type="button"
                   className="btn btn-primary btn-lg w-100 rounded-3 fw-semibold py-3 mt-4"
+                  onClick={() => {
+                    createOrder();
+                  }}
                 >
                   Pay ₹ {Math.ceil(rate?.totalAmount)}
                   <span className="ms-2">→</span>
