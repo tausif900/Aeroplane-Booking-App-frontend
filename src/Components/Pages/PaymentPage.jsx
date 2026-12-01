@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
+
 const PaymentPage = () => {
   const location = useLocation();
   console.log(location?.state);
@@ -44,12 +45,35 @@ const PaymentPage = () => {
         description: "Flight Booking Payment",
         order_id: orderData.razorpayOrderId,
 
-        handler: function (paymentResponse) {
-          console.log("Payment Response:", paymentResponse);
+        handler: async function (paymentResponse) {
+          console.log("1. Handler Started");
+          console.log("2. Payment Response:", paymentResponse);
+          try {
+            console.log("3.Api calling started");
+
+            const verifyResponse = await axios.post(
+              "http://localhost:8080/payment/verify-payment",
+              {
+                bookingId,
+                razorpayOrderId: paymentResponse.razorpay_order_id,
+                razorpayPaymentId: paymentResponse.razorpay_payment_id,
+                razorpaySignature: paymentResponse.razorpay_signature,
+              },
+              {
+                withCredentials: true,
+              },
+            );
+
+            console.log("Verification:", verifyResponse.data);
+            toast.success("Payment Successful!!!");
+          } catch (error) {
+            console.log("Verification failed:", error);
+            toast.error("Payment verification failed");
+          }
         },
 
         theme: {
-          color: "#2563eb",
+          color: "#072a74",
         },
       };
 
@@ -255,18 +279,30 @@ const PaymentPage = () => {
                     <div className="text-body-secondary small">
                       Booking status
                     </div>
-                    <span className="badge bg-warning-subtle text-warning mt-1">
-                      {bookingDetail?.bookingStatus}
-                    </span>
+                    {bookingDetail?.bookingStatus === "SUCCESS" ? (
+                      <span className="badge bg-success-subtle text-success mt-1">
+                        {bookingDetail?.bookingStatus}
+                      </span>
+                    ) : (
+                      <span className="badge bg-danger-subtle text-danger mt-1">
+                        {bookingDetail?.bookingStatus}
+                      </span>
+                    )}
                   </div>
 
                   <div className="col-4">
                     <div className="text-body-secondary small">
                       Payment status
                     </div>
-                    <span className="badge bg-warning-subtle text-warning mt-1">
-                      {bookingDetail?.paymentStatus}
-                    </span>
+                   {bookingDetail?.paymentStatus === "SUCCESS" ? (
+                      <span className="badge bg-success-subtle text-success mt-1">
+                        {bookingDetail?.paymentStatus}
+                      </span>
+                    ) : (
+                      <span className="badge bg-danger-subtle text-danger mt-1">
+                        {bookingDetail?.paymentStatus}
+                      </span>
+                    )}
                   </div>
 
                   <div className="col-6">
