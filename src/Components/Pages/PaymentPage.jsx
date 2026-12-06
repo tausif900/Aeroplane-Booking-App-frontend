@@ -66,6 +66,7 @@ const PaymentPage = () => {
 
             console.log("Verification:", verifyResponse.data);
             toast.success("Payment Successful!!!");
+            fetchBookingDetail();
           } catch (error) {
             console.log("Verification failed:", error);
             toast.error("Payment verification failed");
@@ -294,7 +295,7 @@ const PaymentPage = () => {
                     <div className="text-body-secondary small">
                       Payment status
                     </div>
-                   {bookingDetail?.paymentStatus === "SUCCESS" ? (
+                    {bookingDetail?.paymentStatus === "SUCCESS" ? (
                       <span className="badge bg-success-subtle text-success mt-1">
                         {bookingDetail?.paymentStatus}
                       </span>
