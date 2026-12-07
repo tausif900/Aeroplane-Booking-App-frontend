@@ -290,7 +290,7 @@ const PaymentPage = () => {
                     <div className="text-body-secondary small">
                       Booking status
                     </div>
-                    {bookingDetail?.bookingStatus === "SUCCESS" ? (
+                    {bookingDetail?.bookingStatus === "CONFIRMED" ? (
                       <span className="badge bg-success-subtle text-success mt-1">
                         {bookingDetail?.bookingStatus}
                       </span>
