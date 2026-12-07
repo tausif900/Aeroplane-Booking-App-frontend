@@ -66,8 +66,7 @@ const PaymentPage = () => {
 
             console.log("Verification:", verifyResponse.data);
             toast.success("Payment Successful!!!");
-            
-            await fetchBookingDetail();
+
             const duffelResponse = await axios.post(
               `http://localhost:8080/bookings/confirm-flight-booking/${bookingId}`,
               {},
@@ -77,6 +76,7 @@ const PaymentPage = () => {
             toast.success(
               "Booking of your Flight is Confirmed,We wish you a happy journey!!!",
             );
+            await fetchBookingDetail();
           } catch (error) {
             console.log("Verification failed:", error);
             toast.error("Payment verification failed");
