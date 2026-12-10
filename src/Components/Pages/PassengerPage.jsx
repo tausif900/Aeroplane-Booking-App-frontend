@@ -109,7 +109,7 @@ const PassengerPage = () => {
     if (originInput.length >= 2) {
       timer = setTimeout(() => {
         airportsOfOrigin(originInput);
-      }, 500);
+      }, 300);
     } else {
       setAirportSuggestionsForOrigin([]);
     }
@@ -123,7 +123,7 @@ const PassengerPage = () => {
     if (destinationInput.length >= 2) {
       timer = setTimeout(() => {
         airportsOfDestination(destinationInput);
-      }, 500);
+      }, 300);
     } else {
       setAirportSuggestionsForDestination([]);
     }
@@ -147,16 +147,28 @@ const PassengerPage = () => {
           </div>
 
           <nav className="d-none d-lg-flex align-items-center gap-4 small fw-semibold">
-            <Link to="/" className="text-decoration-none text-primary">
+            <Link
+              to="/"
+              className="text-decoration-none text-primary link-primary link-opacity-50-hover link-underline-opacity-0 link-underline-opacity-100-hover"
+            >
               Home
             </Link>
-            <a href="#" className="text-decoration-none text-secondary">
+            <a
+              href="#"
+              className="text-decoration-none text-secondary link-primary link-opacity-50-hover link-underline-opacity-0 link-underline-opacity-100-hover"
+            >
               Search Flights
             </a>
-            <a href="#" className="text-decoration-none text-secondary">
+            <Link
+              to="/my-all-bookings"
+              className="text-decoration-none text-secondary link-primary link-opacity-50-hover link-underline-opacity-0 link-underline-opacity-100-hover"
+            >
               My Bookings
-            </a>
-            <a href="#" className="text-decoration-none text-secondary">
+            </Link>
+            <a
+              href="#"
+              className="text-decoration-none text-secondary link-primary link-opacity-50-hover link-underline-opacity-0 link-underline-opacity-100-hover"
+            >
               Offers
             </a>
           </nav>
@@ -240,7 +252,7 @@ const PassengerPage = () => {
 
         {/* FLIGHT SEARCH */}
         <section className="container position-relative z-2 mt-n4 mb-5">
-          <div className="card border-0 rounded-4 shadow">
+          <div className="card border-0 rounded-2 shadow mt-5">
             <div className="card-body p-3 p-sm-4 p-lg-5">
               <div className="mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
                 <div>
@@ -543,6 +555,7 @@ const PassengerPage = () => {
                 description: "Manage your trips",
                 icon: Ticket,
                 color: "bg-primary-subtle text-primary",
+                to: "/my-all-bookings",
               },
               {
                 title: "E-Tickets",
@@ -567,7 +580,13 @@ const PassengerPage = () => {
 
               return (
                 <div className="col" key={item.title}>
-                  <div className="card border-0 rounded-4 bg-white p-3 p-sm-4 shadow-sm h-100">
+                  <div
+                    className="card border-0 rounded-4 bg-white p-3 p-sm-4 shadow-sm h-100 pointer"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      navigate(item.to);
+                    }}
+                  >
                     <div
                       className={`mb-3 d-flex align-items-center justify-content-center rounded-3 ${item.color}`}
                       style={{ width: "44px", height: "44px" }}

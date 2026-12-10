@@ -11,6 +11,7 @@ import FlightById from "./Components/Pages/FlightById";
 import PassengerDetails from "./Components/Pages/PassengerDetails";
 import BookingReview from "./Components/Pages/BookingReview";
 import PaymentPage from "./Components/Pages/PaymentPage";
+import MyAllBookings from "./Components/Pages/MyAllBookings";
 
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
   { path: "/passenger-details", element: <PassengerDetails /> },
   { path: "/booking-review/:bookingId", element: <BookingReview /> },
   { path: "/payment", element: <PaymentPage /> },
+  { path: "/my-all-bookings", element: <MyAllBookings /> },
 ]);
 const App = () => {
   return (
