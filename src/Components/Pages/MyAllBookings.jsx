@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 
 const MyAllBookings = () => {
   const [myBookings, setMyBookings] = useState([]);
+  const [userName, setUserName] = useState("");
 
   const fetchMyAllBookings = async () => {
     try {
@@ -16,6 +17,7 @@ const MyAllBookings = () => {
       );
       console.log(response.data);
       setMyBookings(response.data);
+      setUserName(response.data[0].userName);
     } catch (error) {
       toast.error("Sorry!!!,Not able to fetch your bookings");
     }
@@ -42,17 +44,12 @@ const MyAllBookings = () => {
               >
                 Home
               </Link>
-              <a
-                href="#"
-                className="text-decoration-none fw-semibold text-primary"
-              >
-                My Bookings
-              </a>
+
               <div
-                className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-semibold"
-                style={{ width: "38px", height: "38px" }}
+                className="rounded bg-primary text-white d-flex align-items-center justify-content-center fw-semibold"
+                style={{ width: "100px", height: "38px" }}
               >
-                TA
+                {userName}
               </div>
             </div>
           </div>

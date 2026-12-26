@@ -67,15 +67,21 @@ const PaymentPage = () => {
             console.log("Verification:", verifyResponse.data);
             toast.success("Payment Successful!!!");
 
-            const duffelResponse = await axios.post(
-              `http://localhost:8080/bookings/confirm-flight-booking/${bookingId}`,
-              {},
-              { withCredentials: true },
-            );
-            console.log(duffelResponse.data);
-            toast.success(
-              "Booking of your Flight is Confirmed,We wish you a happy journey!!!",
-            );
+            try {
+              const duffelResponse = await axios.post(
+                `http://localhost:8080/bookings/confirm-flight-booking/${bookingId}`,
+                {},
+                { withCredentials: true },
+              );
+              console.log(duffelResponse.data);
+              toast.success(
+                "Booking of your Flight is Confirmed,We wish you a happy journey!!!",
+              );
+            } catch (error) {
+              toast.error(
+                "Payment successful, but flight booking confirmation failed. Please contact support.",
+              );
+            }
             await fetchBookingDetail();
           } catch (error) {
             console.log("Verification failed:", error);
