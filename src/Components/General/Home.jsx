@@ -84,7 +84,7 @@ const Home = () => {
             </Link>
 
             <Link
-              to="/register"
+              to="/registration"
               className="btn btn-primary fw-semibold px-3 px-sm-4 shadow-sm"
             >
               Sign Up
